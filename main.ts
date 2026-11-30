@@ -1,5 +1,5 @@
 //% color=#9B59B6 icon="\uf001" block="Music++"
-namespace songStudio {
+namespace musicPlus {
     const EVENT_SOURCE = 48120;
     const EVENT_SONG_STARTED = 1;
     const EVENT_NOTE_STARTED = 2;
@@ -18,7 +18,7 @@ namespace songStudio {
      * A fraction of a bar. Use Fraction(1, 2) for half a bar.
      */
     //% block="fraction numerator %numerator denominator %denominator"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export class BarFraction {
         numerator: number;
         denominator: number;
@@ -136,7 +136,7 @@ namespace songStudio {
      * A song stores its notes, tempo, time signature and semitone transposition.
      */
     //% block="create song %name notes %notes tempo %tempo time signature %timeSignature key transposition %keySignature"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     //% name.defl="Song"
     //% tempo.defl=120
     //% timeSignature.defl="4/4"
@@ -191,42 +191,42 @@ namespace songStudio {
         //% block="play song %this"
         //% this.shadow=variables_get
         //% this.defl="song"
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         play(): void {
             playSong(this);
         }
 
         //% block="play song %this in background"
         //% this.shadow=variables_get
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         playInBackground(): void {
             playSongInBackground(this);
         }
 
         //% block="play song %this looping in background"
         //% this.shadow=variables_get
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         playLoopingInBackground(): void {
             playSongLoopingInBackground(this);
         }
 
         //% block="pause song %this"
         //% this.shadow=variables_get
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         pause(): void {
             pauseSong(this);
         }
 
         //% block="resume song %this"
         //% this.shadow=variables_get
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         resume(): void {
             resumeSong(this);
         }
 
         //% block="stop song %this"
         //% this.shadow=variables_get
-        //% blockNamespace=songStudio
+        //% blockNamespace=musicPlus
         stop(): void {
             stopSong(this);
         }
@@ -434,14 +434,14 @@ namespace songStudio {
 
     //% block="play song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function playSong(song: Song): void {
         playOne(song, 0, 0, false);
     }
 
     //% block="play song %song in background"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function playSongInBackground(song: Song): void {
         control.inBackground(function () {
             playOne(song, 0, 0, false);
@@ -450,7 +450,7 @@ namespace songStudio {
 
     //% block="play song %song looping in background"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function playSongLoopingInBackground(song: Song): void {
         control.inBackground(function () {
             playOne(song, 0, 0, true);
@@ -459,7 +459,7 @@ namespace songStudio {
 
     //% block="play song %song from note index %index"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function playSongFromIndex(song: Song, index: number): void {
         if (index < 0 || index >= song.notes.length) {
             reportError("BAD_INDEX", "Starting note index is outside the song.");
@@ -472,7 +472,7 @@ namespace songStudio {
 
     //% block="play song %song from elapsed time %beats beats"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function playSongFromTime(song: Song, beats: number): void {
         if (beats < 0) {
             reportError("BAD_START_TIME", "Starting playback time cannot be negative.");
@@ -485,21 +485,21 @@ namespace songStudio {
 
     //% block="pause song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function pauseSong(song: Song): void {
         if (song && song.isPlaying) song.pauseRequested = true;
     }
 
     //% block="resume song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function resumeSong(song: Song): void {
         if (song && song.isPlaying) song.pauseRequested = false;
     }
 
     //% block="stop song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function stopSong(song: Song): void {
         if (song && song.isPlaying) {
             song.stopRequested = true;
@@ -509,32 +509,32 @@ namespace songStudio {
     }
 
     //% block="create note pitches %pitches duration %duration"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function createNote(pitch: any, duration: any): SongNote {
         return new SongNote(pitch, duration);
     }
 
     //% block="create chord pitches %pitches duration %duration"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function createChord(pitches: any[], duration: any): SongNote {
         return new SongNote(pitches, duration);
     }
 
     //% block="create rest for %beats beats"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function createRest(beats: number): number {
         if (beats <= 0) reportError("BAD_REST", "Rest duration must be greater than zero.");
         return beats;
     }
 
     //% block="fraction %numerator / %denominator of a bar"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function Fraction(numerator: number, denominator: number): BarFraction {
         return new BarFraction(numerator, denominator);
     }
 
     //% block="MIDI pitch %midi"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function midiPitch(midi: number): NumericPitch {
         if (midi < 0 || midi > 127 || Math.floor(midi) != midi) {
             reportError("BAD_MIDI", "MIDI pitch must be a whole number from 0 to 127.");
@@ -544,7 +544,7 @@ namespace songStudio {
     }
 
     //% block="frequency pitch %hz Hz"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function frequencyPitch(hz: number): NumericPitch {
         if (hz < 20 || hz > 20000) {
             reportError("BAD_FREQUENCY", "Frequency must be between 20 and 20000 Hz.");
@@ -556,7 +556,7 @@ namespace songStudio {
     //% block="add note %note to song %song"
     //% note.shadow=variables_get
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function addNote(song: Song, note: any): void {
         if (!song || song.deleted) return;
         song.notes.push(note);
@@ -565,7 +565,7 @@ namespace songStudio {
     //% block="insert note %note into song %song before index %index"
     //% note.shadow=variables_get
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function insertNote(song: Song, index: number, note: any): void {
         if (!song || song.deleted) return;
         if (index < 0 || index > song.notes.length) {
@@ -577,7 +577,7 @@ namespace songStudio {
 
     //% block="remove note at index %index from song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function removeNote(song: Song, index: number): void {
         if (!song || index < 0 || index >= song.notes.length) {
             reportError("BAD_INDEX", "Cannot remove a note: index is outside the song.");
@@ -589,7 +589,7 @@ namespace songStudio {
     //% block="replace note at index %index in song %song with %note"
     //% song.shadow=variables_get
     //% note.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function replaceNote(song: Song, index: number, note: any): void {
         if (!song || index < 0 || index >= song.notes.length) {
             reportError("BAD_INDEX", "Cannot replace a note: index is outside the song.");
@@ -600,13 +600,13 @@ namespace songStudio {
 
     //% block="clear song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function clearSong(song: Song): void {
         if (song) song.notes = [];
     }
 
     //% block="rename song from %oldSongName to %newSongName"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function rename(oldSongName: string, newSongName: string): void {
         let song = findSongByName(oldSongName);
         if (!song) {
@@ -622,7 +622,7 @@ namespace songStudio {
 
     //% block="delete song %song"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function deleteSong(song: Song): void {
         if (!song) return;
         stopSong(song);
@@ -634,14 +634,14 @@ namespace songStudio {
 
     //% block="song %song note count"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function noteCount(song: Song): number {
         return song ? song.notes.length : 0;
     }
 
     //% block="song %song duration in milliseconds"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function songDuration(song: Song): number {
         if (!song) return 0;
         let total = 0;
@@ -651,49 +651,49 @@ namespace songStudio {
 
     //% block="song %song is playing"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function isSongPlaying(song: Song): boolean {
         return !!song && song.isPlaying;
     }
 
     //% block="song %song is paused"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function isSongPaused(song: Song): boolean {
         return !!song && song.isPaused;
     }
 
     //% block="song %song has finished"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function hasSongFinished(song: Song): boolean {
         return !!song && song.hasFinished;
     }
 
     //% block="song %song elapsed playback time in milliseconds"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function elapsedPlaybackTime(song: Song): number {
         return song ? song.elapsedPlaybackTime : 0;
     }
 
     //% block="song %song current note index"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function currentNoteIndex(song: Song): number {
         return song ? song.currentIndex : -1;
     }
 
     //% block="song %song current note"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function currentNote(song: Song): SongNote {
         return song ? song.currentNote : null;
     }
 
     //% block="song %song contains rests"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function containsRests(song: Song): boolean {
         if (!song) return false;
         for (let i = 0; i < song.notes.length; i++) if (typeof song.notes[i] == "number") return true;
@@ -702,7 +702,7 @@ namespace songStudio {
 
     //% block="note %note pitch frequency"
     //% note.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function noteFrequency(note: SongNote): number {
         if (!note || note.pitches.length == 0) return 0;
         return note.pitches[0];
@@ -710,14 +710,14 @@ namespace songStudio {
 
     //% block="note %note pitch count"
     //% note.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function chordPitchCount(note: SongNote): number {
         return note ? note.pitches.length : 0;
     }
 
     //% block="transpose song %song by %semitones semitones"
     //% song.shadow=variables_get
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function transposeSong(song: Song, semitones: number): void {
         if (!song) return;
         song.keySignature += semitones;
@@ -728,74 +728,74 @@ namespace songStudio {
     }
 
     //% block="song studio has error"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function hasError(): boolean {
         return lastErrorCode != "";
     }
 
     //% block="song studio last error code"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function lastError(): string {
         return lastErrorCode;
     }
 
     //% block="song studio last error message"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function lastErrorText(): string {
         return storedErrorMessage;
     }
 
     //% block="clear song studio error"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function clearError(): void {
         lastErrorCode = "";
         storedErrorMessage = "";
     }
 
     //% block="last event song"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function eventSong(): Song {
         return lastEventSong;
     }
 
     //% block="last event note"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function eventNote(): SongNote {
         return lastEventNote;
     }
 
     //% block="on song started"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onSongStarted(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_SONG_STARTED, handler);
     }
 
     //% block="on note started"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onNoteStarted(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_NOTE_STARTED, handler);
     }
 
     //% block="on note finished"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onNoteFinished(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_NOTE_FINISHED, handler);
     }
 
     //% block="on song finished"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onSongFinished(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_SONG_FINISHED, handler);
     }
 
     //% block="on song stopped"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onSongStopped(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_SONG_STOPPED, handler);
     }
 
     //% block="on song looped"
-    //% blockNamespace=songStudio
+    //% blockNamespace=musicPlus
     export function onSongLooped(handler: () => void): void {
         control.onEvent(EVENT_SOURCE, EVENT_LOOPED, handler);
     }
