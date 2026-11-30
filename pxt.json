@@ -1,0 +1,14 @@
+{
+    "name": "song-studio",
+    "version": "0.1.0",
+    "description": "A small music composition and playback toolkit for the micro:bit.",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "microbit": "*"
+    },
+    "files": [
+        "main.ts"
+    ],
+    "public": true
+}
