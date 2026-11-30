@@ -1,4 +1,4 @@
-//% color=#9B59B6 icon="\uf001" block="Song Studio"
+//% color=#9B59B6 icon="\uf001" block="Music++"
 namespace songStudio {
     const EVENT_SOURCE = 48120;
     const EVENT_SONG_STARTED = 1;
